@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #111827;
+  color: #f9fafb;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  text-align: left;
+  border: none;
+  display: block;
+}
+
+/* ── Typography resets ── */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: 700;
+  color: #f9fafb;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+p { margin: 0; line-height: 1.75; }
+
+/* ── Teal gradient text ── */
+.gradient-text {
+  background: linear-gradient(135deg, #2dd4bf 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Section label (eyebrow) ── */
+.section-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #2dd4bf;
+  margin-bottom: 0.85rem;
+}
+
+/* ── Gradient border card ── */
+.card-border {
+  position: relative;
+}
+
+.card-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(45, 212, 191, 0.35) 0%,
+    rgba(56, 189, 248, 0.15) 50%,
+    rgba(45, 212, 191, 0.06) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ── Profile picture ring ── */
+.profile-ring {
+  position: relative;
+}
+
+.profile-ring::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2dd4bf, #38bdf8, #2dd4bf);
+  background-size: 200% 200%;
+  animation: ring-spin 5s linear infinite;
+  z-index: -1;
+  opacity: 0.65;
+}
+
+.profile-ring::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(45,212,191,0.18) 0%, transparent 70%);
+  z-index: -2;
+}
+
+/* ── Divider ── */
+.section-divider {
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, #2dd4bf, transparent);
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #111827; }
+::-webkit-scrollbar-thumb {
+  background: rgba(45, 212, 191, 0.35);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(45, 212, 191, 0.6); }
+
+/* ── Keyframes ── */
+@keyframes ring-spin {
+  to { background-position: 200% 200%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes pulse-teal {
+  0%, 100% { box-shadow: 0 0 18px rgba(45, 212, 191, 0.2); }
+  50%       { box-shadow: 0 0 40px rgba(45, 212, 191, 0.45); }
+}
+
+.animate-float      { animation: float 6s ease-in-out infinite; }
+.animate-pulse-teal { animation: pulse-teal 3s ease-in-out infinite; }
