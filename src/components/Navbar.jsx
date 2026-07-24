@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { motion } from 'framer-motion'
 import { Link } from 'react-scroll'
 
 const NAV_LINKS = ['About', 'Skills', 'Experience', 'Projects', 'Contact']
@@ -14,10 +15,13 @@ export default function Navbar() {
   }, [])
 
   return (
-    <nav
+    <motion.nav
+      initial={{ y: -24, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease: 'easeOut' }}
       className={`fixed top-0 w-full z-50 transition-all duration-500 ${
         scrolled
-          ? 'bg-[#111827]/94 backdrop-blur-xl border-b border-white/[0.06] shadow-lg shadow-black/30'
+          ? 'bg-stone-950/94 backdrop-blur-xl border-b border-white/[0.06] shadow-lg shadow-black/30'
           : 'bg-transparent'
       }`}
     >
@@ -31,7 +35,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop links */}
-        <ul className="hidden md:flex items-center gap-10 text-[13px] text-zinc-400 tracking-wide">
+        <ul className="hidden md:flex items-center gap-10 text-[13px] text-stone-400 tracking-wide">
           {NAV_LINKS.map(l => (
             <li key={l}>
               <Link
@@ -39,12 +43,12 @@ export default function Navbar() {
                 smooth
                 duration={650}
                 spy
-                activeClass="!text-teal-400"
+                activeClass="!text-accent-400"
                 offset={-80}
                 className="relative py-1 cursor-pointer hover:text-white transition-colors duration-200 group"
               >
                 {l}
-                <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-teal-400 group-hover:w-full transition-all duration-300 ease-out" />
+                <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-accent-400 group-hover:w-full transition-all duration-300 ease-out" />
               </Link>
             </li>
           ))}
@@ -57,15 +61,15 @@ export default function Navbar() {
           aria-label="Toggle navigation menu"
         >
           <span
-            className="block w-5 h-[2px] rounded-full bg-zinc-400 group-hover:bg-white transition-all duration-300"
+            className="block w-5 h-[2px] rounded-full bg-stone-400 group-hover:bg-white transition-all duration-300"
             style={{ transform: menuOpen ? 'rotate(45deg) translateY(7px)' : 'none' }}
           />
           <span
-            className="block w-5 h-[2px] rounded-full bg-zinc-400 group-hover:bg-white transition-all duration-300"
+            className="block w-5 h-[2px] rounded-full bg-stone-400 group-hover:bg-white transition-all duration-300"
             style={{ opacity: menuOpen ? 0 : 1 }}
           />
           <span
-            className="block w-5 h-[2px] rounded-full bg-zinc-400 group-hover:bg-white transition-all duration-300"
+            className="block w-5 h-[2px] rounded-full bg-stone-400 group-hover:bg-white transition-all duration-300"
             style={{ transform: menuOpen ? 'rotate(-45deg) translateY(-7px)' : 'none' }}
           />
         </button>
@@ -76,7 +80,7 @@ export default function Navbar() {
         className="md:hidden overflow-hidden transition-all duration-350 ease-in-out"
         style={{ maxHeight: menuOpen ? '300px' : '0', opacity: menuOpen ? 1 : 0 }}
       >
-        <div className="bg-[#111827]/98 border-t border-white/[0.06] px-8 py-5 backdrop-blur-xl">
+        <div className="bg-stone-950/98 border-t border-white/[0.06] px-8 py-5 backdrop-blur-xl">
           <ul className="flex flex-col">
             {NAV_LINKS.map(l => (
               <li key={l}>
@@ -85,7 +89,7 @@ export default function Navbar() {
                   smooth
                   duration={650}
                   offset={-80}
-                  className="block py-3.5 text-zinc-400 hover:text-teal-400 transition-colors cursor-pointer text-[15px] border-b border-white/[0.04] last:border-0"
+                  className="block py-3.5 text-stone-400 hover:text-accent-400 transition-colors cursor-pointer text-[15px] border-b border-white/[0.04] last:border-0"
                   onClick={() => setMenuOpen(false)}
                 >
                   {l}
@@ -95,6 +99,6 @@ export default function Navbar() {
           </ul>
         </div>
       </div>
-    </nav>
+    </motion.nav>
   )
 }

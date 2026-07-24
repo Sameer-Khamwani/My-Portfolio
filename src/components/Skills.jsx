@@ -5,37 +5,37 @@ const skillGroups = [
   {
     category: 'Mobile',
     icon: FiSmartphone,
-    hue: { bg: 'bg-teal-500/12', icon: 'text-teal-400', tag: 'bg-teal-500/12 text-teal-300 border-teal-500/25' },
+    hue: { bg: 'bg-accent-500/12', icon: 'text-accent-400', tag: 'bg-accent-500/12 text-accent-300 border-accent-500/25' },
     items: ['React Native', 'TypeScript', 'Android', 'iOS', 'Expo', 'Native Modules'],
   },
   {
     category: 'State Management',
     icon: FiBox,
-    hue: { bg: 'bg-sky-500/12', icon: 'text-sky-400', tag: 'bg-sky-500/12 text-sky-300 border-sky-500/25' },
+    hue: { bg: 'bg-accent-500/12', icon: 'text-accent-400', tag: 'bg-accent-500/12 text-accent-300 border-accent-500/25' },
     items: ['Redux', 'Redux Toolkit', 'RTK Query', 'Context API'],
   },
   {
     category: 'Backend',
     icon: FiServer,
-    hue: { bg: 'bg-emerald-500/12', icon: 'text-emerald-400', tag: 'bg-emerald-500/12 text-emerald-300 border-emerald-500/25' },
-    items: ['Node.js', 'Express.js', 'REST APIs', 'JWT / OAuth2', 'PHP Laravel'],
+    hue: { bg: 'bg-accent-500/12', icon: 'text-accent-400', tag: 'bg-accent-500/12 text-accent-300 border-accent-500/25' },
+    items: ['Node.js', 'Express.js', 'REST APIs', 'JWT / OAuth2'],
   },
   {
     category: 'Database',
     icon: FiDatabase,
-    hue: { bg: 'bg-amber-500/12', icon: 'text-amber-400', tag: 'bg-amber-500/12 text-amber-300 border-amber-500/25' },
-    items: ['MongoDB', 'Firebase', 'AsyncStorage'],
+    hue: { bg: 'bg-accent-500/12', icon: 'text-accent-400', tag: 'bg-accent-500/12 text-accent-300 border-accent-500/25' },
+    items: ['MongoDB', 'Firebase', 'AsyncStorage', 'Google Maps API', 'Agora SDK'],
   },
   {
     category: 'Real-Time',
     icon: FiZap,
-    hue: { bg: 'bg-orange-500/12', icon: 'text-orange-400', tag: 'bg-orange-500/12 text-orange-300 border-orange-500/25' },
+    hue: { bg: 'bg-accent-500/12', icon: 'text-accent-400', tag: 'bg-accent-500/12 text-accent-300 border-accent-500/25' },
     items: ['Socket.io', 'WebSockets'],
   },
   {
     category: 'Tools',
     icon: FiTool,
-    hue: { bg: 'bg-rose-500/12', icon: 'text-rose-400', tag: 'bg-rose-500/12 text-rose-300 border-rose-500/25' },
+    hue: { bg: 'bg-accent-500/12', icon: 'text-accent-400', tag: 'bg-accent-500/12 text-accent-300 border-accent-500/25' },
     items: ['Git', 'GitHub', 'Postman', 'Android Studio', 'Xcode', 'VS Code'],
   },
 ]
@@ -52,8 +52,8 @@ const tagItem = {
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-28 px-8 relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-teal-950/8 to-transparent pointer-events-none" aria-hidden />
+    <section id="skills" className="py-32 px-8 relative">
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent-500/5 to-transparent pointer-events-none" aria-hidden />
 
       <div className="max-w-6xl mx-auto relative">
 
@@ -66,7 +66,7 @@ export default function Skills() {
           className="mb-14"
         >
           <h2 className="text-3xl sm:text-4xl font-bold mb-3">Skills &amp; Technologies</h2>
-          <p className="text-gray-400 text-base max-w-xl leading-relaxed">
+          <p className="text-stone-400 text-base max-w-xl leading-relaxed">
             A practical toolkit built through production work — spanning mobile, web, backend, and infrastructure.
           </p>
         </motion.div>
@@ -81,7 +81,7 @@ export default function Skills() {
               transition={{ duration: 0.45, delay: i * 0.07 }}
               viewport={{ once: true }}
               whileHover={{ scale: 1.03, y: -4 }}
-              className="card-border bg-gray-800/60 rounded-2xl p-6 transition-colors duration-300 cursor-default"
+              className="card-border bg-stone-800/60 rounded-2xl p-7 transition-all duration-300 hover:shadow-xl hover:shadow-black/25 cursor-default"
             >
               {/* Category header */}
               <div className="flex items-center gap-3 mb-5">
@@ -89,7 +89,7 @@ export default function Skills() {
                   <group.icon size={17} className={group.hue.icon} />
                 </div>
                 {/* Fixed: bumped from text-[13px] to text-sm (14px) */}
-                <h3 className="font-semibold text-gray-200 text-sm tracking-wide">{group.category}</h3>
+                <h3 className="font-semibold text-stone-200 text-sm tracking-wide">{group.category}</h3>
               </div>
 
               {/* Skill tags — staggered into view */}

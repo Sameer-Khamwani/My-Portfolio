@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: 'Fraunces', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --color-accent-300: #e3c48c;
+  --color-accent-400: #d4af6e; /* links/icons on dark bg */
+  --color-accent-500: #c9a15c; /* primary brand swatch / button bg */
+  --color-accent-600: #b58a44; /* hover/pressed */
+  --color-accent-700: #93702f; /* deep borders/dark accents */
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -11,9 +22,9 @@ html {
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: #111827;
-  color: #f9fafb;
+  font-family: var(--font-sans);
+  background: var(--color-stone-950);
+  color: var(--color-stone-50);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -34,16 +45,17 @@ body {
 /* ── Typography resets ── */
 h1, h2, h3, h4, h5, h6 {
   margin: 0;
+  font-family: var(--font-display);
   font-weight: 700;
-  color: #f9fafb;
+  color: var(--color-stone-50);
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 p { margin: 0; line-height: 1.75; }
 
-/* ── Teal gradient text ── */
+/* ── Accent gradient text ── */
 .gradient-text {
-  background: linear-gradient(135deg, #2dd4bf 0%, #38bdf8 100%);
+  background: linear-gradient(135deg, #e3c48c 0%, #c9a15c 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -56,11 +68,11 @@ p { margin: 0; line-height: 1.75; }
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #2dd4bf;
+  color: var(--color-accent-400);
   margin-bottom: 0.85rem;
 }
 
-/* ── Gradient border card ── */
+/* ── Hairline border card ── */
 .card-border {
   position: relative;
 }
@@ -71,12 +83,7 @@ p { margin: 0; line-height: 1.75; }
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(
-    135deg,
-    rgba(45, 212, 191, 0.35) 0%,
-    rgba(56, 189, 248, 0.15) 50%,
-    rgba(45, 212, 191, 0.06) 100%
-  );
+  background: rgba(201, 161, 92, 0.16);
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
@@ -95,11 +102,9 @@ p { margin: 0; line-height: 1.75; }
   position: absolute;
   inset: -3px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #2dd4bf, #38bdf8, #2dd4bf);
-  background-size: 200% 200%;
-  animation: ring-spin 5s linear infinite;
+  background: var(--color-accent-500);
+  opacity: 0.35;
   z-index: -1;
-  opacity: 0.65;
 }
 
 .profile-ring::after {
@@ -107,7 +112,7 @@ p { margin: 0; line-height: 1.75; }
   position: absolute;
   inset: -8px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(45,212,191,0.18) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(201, 161, 92, 0.14) 0%, transparent 70%);
   z-index: -2;
 }
 
@@ -115,33 +120,29 @@ p { margin: 0; line-height: 1.75; }
 .section-divider {
   width: 40px;
   height: 3px;
-  background: linear-gradient(90deg, #2dd4bf, transparent);
+  background: linear-gradient(90deg, var(--color-accent-500), transparent);
   border-radius: 2px;
   margin-bottom: 1.5rem;
 }
 
 /* ── Scrollbar ── */
 ::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: #111827; }
+::-webkit-scrollbar-track { background: var(--color-stone-950); }
 ::-webkit-scrollbar-thumb {
-  background: rgba(45, 212, 191, 0.35);
+  background: rgba(201, 161, 92, 0.3);
   border-radius: 3px;
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(45, 212, 191, 0.6); }
+::-webkit-scrollbar-thumb:hover { background: rgba(201, 161, 92, 0.5); }
 
 /* ── Keyframes ── */
-@keyframes ring-spin {
-  to { background-position: 200% 200%; }
-}
-
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50%       { transform: translateY(-12px); }
 }
 
 @keyframes pulse-teal {
-  0%, 100% { box-shadow: 0 0 18px rgba(45, 212, 191, 0.2); }
-  50%       { box-shadow: 0 0 40px rgba(45, 212, 191, 0.45); }
+  0%, 100% { box-shadow: 0 0 14px rgba(201, 161, 92, 0.12); }
+  50%       { box-shadow: 0 0 26px rgba(201, 161, 92, 0.28); }
 }
 
 .animate-float      { animation: float 6s ease-in-out infinite; }

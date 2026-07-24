@@ -1,9 +1,9 @@
 import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi'
 
 const socials = [
-  { href: 'mailto:khamwanisameer@gmail.com',                        icon: FiMail,     label: 'Email',    hover: 'hover:border-teal-500/50 hover:text-teal-400' },
-  { href: 'https://www.linkedin.com/in/sameer-khamwani-413811278/', icon: FiLinkedin, label: 'LinkedIn', hover: 'hover:border-sky-500/50 hover:text-sky-400', external: true },
-  { href: 'https://github.com/Sameer-Khamwani',                      icon: FiGithub,   label: 'GitHub',   hover: 'hover:border-zinc-400/50 hover:text-zinc-300', external: true },
+  { href: 'mailto:khamwanisameer@gmail.com',                        icon: FiMail,     label: 'Email',    hover: 'hover:border-accent-500/50 hover:text-accent-400' },
+  { href: 'https://www.linkedin.com/in/sameer-khamwani-413811278/', icon: FiLinkedin, label: 'LinkedIn', hover: 'hover:border-accent-500/50 hover:text-accent-400', external: true },
+  { href: 'https://github.com/Sameer-Khamwani',                      icon: FiGithub,   label: 'GitHub',   hover: 'hover:border-stone-400/50 hover:text-stone-300', external: true },
 ]
 
 export default function Footer() {
@@ -21,14 +21,14 @@ export default function Footer() {
               target={s.external ? '_blank' : undefined}
               rel={s.external ? 'noreferrer' : undefined}
               aria-label={s.label}
-              className={`w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-gray-500 transition-all duration-200 ${s.hover}`}
+              className={`w-9 h-9 rounded-full border border-white/10 flex items-center justify-center text-stone-500 transition-all duration-200 ${s.hover}`}
             >
               <s.icon size={14} />
             </a>
           ))}
         </div>
 
-        <p className="text-gray-600 text-xs">
+        <p className="text-stone-600 text-xs">
           © {new Date().getFullYear()} Sameer Khamwani
         </p>
 

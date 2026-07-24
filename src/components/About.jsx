@@ -20,7 +20,7 @@ const paraItem = {
 
 export default function About() {
   return (
-    <section id="about" className="py-28 px-8">
+    <section id="about" className="py-32 px-8">
       <div className="max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
 
@@ -37,7 +37,7 @@ export default function About() {
             {/* Heading */}
             <h2 className="text-3xl sm:text-4xl font-bold mb-8 leading-tight">
               Cross-platform development{' '}
-              <span className="text-gray-500 font-normal">with a focus on reliability</span>
+              <span className="text-stone-500 font-normal">with a focus on reliability</span>
             </h2>
 
             {/* Staggered paragraphs */}
@@ -48,16 +48,16 @@ export default function About() {
               whileInView="show"
               viewport={{ once: true }}
             >
-              <motion.p variants={paraItem} className="text-gray-300 leading-relaxed">
+              <motion.p variants={paraItem} className="text-stone-300 leading-relaxed">
                 A strong emphasis on{' '}
                 <span className="text-white font-medium">clean, maintainable code</span>{' '}
                 that scales — from reusable component libraries and real-time features to resilient media-upload pipelines for unstable networks.
               </motion.p>
-              <motion.p variants={paraItem} className="text-gray-300 leading-relaxed">
+              <motion.p variants={paraItem} className="text-stone-300 leading-relaxed">
                 Ownership extends across the full development lifecycle: API contract design with backend teams, native module bridging on Android and iOS, and end-to-end distribution through{' '}
-                <span className="text-teal-400 font-medium">Google Play Store and Apple App Store</span>.
+                <span className="text-accent-400 font-medium">Google Play Store and Apple App Store</span>.
               </motion.p>
-              <motion.p variants={paraItem} className="text-gray-300 leading-relaxed">
+              <motion.p variants={paraItem} className="text-stone-300 leading-relaxed">
                 Committed to staying current with the React Native ecosystem, exploring emerging state-management patterns, and contributing to Agile workflows with a consistent focus on delivery quality.
               </motion.p>
             </motion.div>
@@ -79,14 +79,14 @@ export default function About() {
                 transition={{ duration: 0.4, delay: i * 0.1 }}
                 viewport={{ once: true }}
                 whileHover={{ scale: 1.04, y: -4 }}
-                className="card-border bg-gray-800/60 rounded-2xl p-6 transition-colors duration-300 group cursor-default"
+                className="card-border bg-stone-800/60 rounded-2xl p-7 transition-all duration-300 hover:shadow-xl hover:shadow-black/25 group cursor-default"
               >
                 <stat.icon
                   size={18}
-                  className="text-teal-400 mb-4 group-hover:text-teal-300 transition-colors"
+                  className="text-accent-400 mb-4 group-hover:text-accent-300 transition-colors"
                 />
                 <p className="text-3xl font-black text-white mb-1.5 tracking-tight">{stat.value}</p>
-                <p className="text-gray-400 text-sm leading-snug font-medium">{stat.label}</p>
+                <p className="text-stone-400 text-sm leading-snug font-medium">{stat.label}</p>
               </motion.div>
             ))}
           </motion.div>

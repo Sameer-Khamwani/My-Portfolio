@@ -23,8 +23,7 @@ export default function Hero() {
     >
       {/* Ambient glows */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden>
-        <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] rounded-full bg-teal-500/10 blur-[130px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-sky-500/8 blur-[110px]" />
+        <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] rounded-full bg-accent-500/8 blur-[130px]" />
       </div>
 
       {/* Faint dot grid */}
@@ -48,7 +47,7 @@ export default function Hero() {
             className="text-center lg:text-left"
           >
             {/* Availability badge */}
-            <motion.div variants={item} className="inline-flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full border border-teal-500/30 bg-teal-500/10 text-xs text-teal-300 font-semibold tracking-wide">
+            <motion.div variants={item} className="inline-flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full border border-accent-500/30 bg-accent-500/10 text-xs text-accent-300 font-semibold tracking-wide">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
               Open to new opportunities
             </motion.div>
@@ -64,52 +63,61 @@ export default function Hero() {
             </motion.h1>
 
             {/* Role */}
-            <motion.p variants={item} className="text-lg text-gray-300 font-medium mb-5 tracking-wide">
+            <motion.p variants={item} className="text-lg text-stone-300 font-medium mb-5 tracking-wide">
               React Native &amp; Full-Stack Developer
             </motion.p>
 
             {/* Tagline */}
-            <motion.p variants={item} className="text-gray-400 max-w-[420px] mb-10 text-base leading-relaxed mx-auto lg:mx-0">
+            <motion.p variants={item} className="text-stone-400 max-w-[420px] mb-10 text-base leading-relaxed mx-auto lg:mx-0">
               Specialised in cross-platform mobile development and full-stack web engineering — with end-to-end ownership from architecture to App Store release.
             </motion.p>
 
             {/* CTA buttons */}
             <motion.div variants={item} className="flex flex-wrap items-center gap-3 mb-14 mt-6 justify-center lg:justify-start">
-              <a
+              <motion.a
                 href="/resume.pdf"
                 download
-                className="inline-flex items-center gap-2 px-7 py-3 bg-teal-500 text-[#111827] text-sm font-bold rounded-full hover:bg-teal-400 transition-all duration-300 shadow-lg shadow-teal-500/20 hover:shadow-teal-500/35 hover:-translate-y-0.5"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ duration: 0.15, ease: 'easeOut' }}
+                className="inline-flex items-center gap-2 px-7 py-3 bg-accent-500 text-stone-950 text-sm font-bold rounded-full hover:bg-accent-600 transition-colors duration-300 shadow-lg shadow-accent-500/20 hover:shadow-accent-500/35"
               >
                 <FiDownload size={14} />
                 Download CV
-              </a>
-              <a
+              </motion.a>
+              <motion.a
                 href="https://github.com/Sameer-Khamwani"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-7 py-3 border border-white/15 text-sm text-gray-300 rounded-full hover:border-teal-500/40 hover:text-white hover:bg-teal-500/8 transition-all duration-300 hover:-translate-y-0.5"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ duration: 0.15, ease: 'easeOut' }}
+                className="inline-flex items-center gap-2 px-7 py-3 border border-white/15 text-sm text-stone-300 rounded-full hover:border-accent-500/40 hover:text-white hover:bg-accent-500/8 transition-colors duration-300"
               >
                 <FiGithub size={14} />
                 GitHub
-              </a>
-              <a
+              </motion.a>
+              <motion.a
                 href="https://www.linkedin.com/in/sameer-khamwani-413811278/"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-7 py-3 border border-white/15 text-sm text-gray-300 rounded-full hover:border-sky-500/40 hover:text-white hover:bg-sky-500/6 transition-all duration-300 hover:-translate-y-0.5"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ duration: 0.15, ease: 'easeOut' }}
+                className="inline-flex items-center gap-2 px-7 py-3 border border-white/15 text-sm text-stone-300 rounded-full hover:border-accent-500/40 hover:text-white hover:bg-accent-500/6 transition-colors duration-300"
               >
                 <FiLinkedin size={14} />
                 LinkedIn
-              </a>
+              </motion.a>
             </motion.div>
 
             {/* Scroll cue */}
             <motion.div variants={item} className="flex justify-center lg:justify-start">
-              <Link to="about" smooth duration={700} offset={-80} className="cursor-pointer inline-flex flex-col items-center lg:items-start gap-1.5 text-gray-600 hover:text-teal-500 transition-colors group">
+              <Link to="about" smooth duration={700} offset={-80} className="cursor-pointer inline-flex flex-col items-center lg:items-start gap-1.5 text-stone-600 hover:text-accent-500 transition-colors group">
                 <span className="text-xs tracking-[0.22em] uppercase font-semibold">Scroll down</span>
                 <motion.div
-                  animate={{ y: [0, 5, 0] }}
-                  transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
+                  animate={{ y: [0, 4, 0] }}
+                  transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
                 >
                   <FiArrowDown size={15} />
                 </motion.div>
@@ -126,14 +134,14 @@ export default function Hero() {
           >
             <div className="relative">
               {/* Outer soft glow */}
-              <div className="absolute -inset-6 rounded-full bg-teal-500/10 blur-2xl animate-pulse-teal pointer-events-none" />
+              <div className="absolute -inset-6 rounded-full bg-accent-500/8 blur-2xl animate-pulse-teal pointer-events-none" />
 
-              {/* Dashed orbit ring */}
-              <div className="absolute -inset-4 rounded-full border border-dashed border-teal-500/20 animate-spin" style={{ animationDuration: '28s' }} />
-              <div className="absolute -inset-8 rounded-full border border-teal-500/10" />
+              {/* Static orbit ring */}
+              <div className="absolute -inset-4 rounded-full border border-dashed border-accent-500/20" />
+              <div className="absolute -inset-8 rounded-full border border-accent-500/10" />
 
               {/* Profile image */}
-              <div className="profile-ring relative w-[270px] h-[270px] lg:w-[320px] lg:h-[320px] rounded-full overflow-hidden bg-gray-800">
+              <div className="profile-ring relative w-[270px] h-[270px] lg:w-[320px] lg:h-[320px] rounded-full overflow-hidden bg-stone-800">
                 <img
                   src="/profile.png"
                   alt="Sameer Khamwani"
@@ -144,10 +152,10 @@ export default function Hero() {
                   }}
                 />
                 {/* Placeholder */}
-                <div className="absolute inset-0 hidden flex-col items-center justify-center bg-gradient-to-br from-gray-700 to-gray-800">
-                  <FiUser size={58} className="text-gray-500 mb-3" />
-                  <p className="text-gray-500 text-xs font-medium tracking-widest uppercase">Profile Photo</p>
-                  <p className="text-gray-600 text-[10px] mt-1">Add profile.jpg to /public</p>
+                <div className="absolute inset-0 hidden flex-col items-center justify-center bg-gradient-to-br from-stone-700 to-stone-800">
+                  <FiUser size={58} className="text-stone-500 mb-3" />
+                  <p className="text-stone-500 text-xs font-medium tracking-widest uppercase">Profile Photo</p>
+                  <p className="text-stone-600 text-[10px] mt-1">Add profile.jpg to /public</p>
                 </div>
               </div>
 

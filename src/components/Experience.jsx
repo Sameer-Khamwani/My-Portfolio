@@ -10,9 +10,10 @@ const jobs = [
     type: 'Full-time',
     tools: ['TypeScript', 'Redux Toolkit', 'Axios', 'Native Modules', 'Git'],
     points: [
-      'Architect cross-platform React Native apps from scratch in TypeScript, bridging native modules (Java/Kotlin & Obj-C/Swift).',
-      'Implemented JWT/OAuth2 + RTK Query data layer, reducing redundant network calls by ~40%.',
-      'Full ownership of the end-to-end release lifecycle across Google Play Store and Apple App Store.',
+      'Architect cross-platform mobile apps from scratch in TypeScript, designing scalable folder structures and bridging native modules (Java/Kotlin & Obj-C/Swift) to unlock platform-specific capabilities such as camera, Bluetooth, and biometric authentication.',
+      'Implement RESTful APIs using Axios with JWT/OAuth2 auth flows and RTK Query for server-state caching and automatic re-fetching, cutting redundant network calls by ~40% and improving perceived app responsiveness.',
+      'Manage end-to-end release lifecycle — versioning, code signing, environment-specific builds, staged rollouts, and hotfix deployments — across Google Play Store and Apple App Store while maintaining high crash-free release stability.',
+      'Lead technical discussions with product and backend teams to define API contracts, clarify requirements, and establish coding standards that keep the codebase consistent and onboarding-friendly.',
     ],
     current: true,
   },
@@ -23,9 +24,9 @@ const jobs = [
     type: 'Full-time',
     tools: ['JSX / TSX', 'Redux', 'Socket.io', 'Firebase', 'REST APIs', 'Git'],
     points: [
-      'Built a reusable UI component library adopted across 6+ active projects, cutting per-screen dev time by ~30%.',
-      'Integrated 10+ third-party libraries: React Navigation, Firebase, react-native-maps, and Vision Camera.',
-      'Collaborated across daily Agile standups, PR reviews, and API contract discussions with cross-functional teams.',
+      'Developed a reusable UI component library (modals, form inputs, navigators, loaders) in JSX/TSX, adopted across 6+ projects, enforcing consistent design patterns and reducing per-screen development time by ~30%.',
+      'Optimized app performance by profiling render cycles, applying memoization (React.memo, useMemo, useCallback), and lazy-loading heavy screens, resulting in smoother navigation and reduced JS thread jank.',
+      'Collaborated in Agile sprints — daily standups, code reviews, and API contract discussions — consistently delivering features on schedule across 2 simultaneous projects.',
     ],
     current: false,
   },
@@ -36,8 +37,8 @@ const jobs = [
     type: 'Internship',
     tools: ['JavaScript', 'Git', 'Android Studio', 'Xcode'],
     points: [
-      'Contributed to live production codebases; delivered UI screens using functional components and hooks.',
-      'Diagnosed and resolved Android (Gradle) and iOS (CocoaPods) dependency conflicts independently.',
+      'Contributed to live production codebases by building UI screens with functional components and React hooks, handling form validation and navigation flows.',
+      'Resolved Android (Gradle) and iOS (CocoaPods) build issues to unblock the team.',
     ],
     current: false,
   },
@@ -51,7 +52,7 @@ function TimelineLine() {
   return (
     <div ref={ref} className="absolute left-5 top-0 bottom-0 w-px overflow-hidden hidden md:block">
       <motion.div
-        className="w-full h-full bg-gradient-to-b from-teal-500/70 via-teal-500/25 to-transparent origin-top"
+        className="w-full h-full bg-gradient-to-b from-accent-500/70 via-accent-500/25 to-transparent origin-top"
         initial={{ scaleY: 0 }}
         animate={inView ? { scaleY: 1 } : { scaleY: 0 }}
         transition={{ duration: 1.2, ease: 'easeInOut' }}
@@ -62,7 +63,7 @@ function TimelineLine() {
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-28 px-8">
+    <section id="experience" className="py-32 px-8">
       <div className="max-w-6xl mx-auto">
 
         {/* Header */}
@@ -99,14 +100,14 @@ export default function Experience() {
                     <div
                       className={`inline-block w-3 h-3 rounded-full border-2 ${
                         job.current
-                          ? 'border-teal-400 bg-teal-400 shadow-md shadow-teal-400/50'
-                          : 'border-gray-600 bg-[#111827]'
+                          ? 'border-accent-400 bg-accent-400 shadow-md shadow-accent-400/50'
+                          : 'border-stone-600 bg-stone-950'
                       }`}
                     />
                   </div>
 
                   {/* Card */}
-                  <div className="card-border bg-gray-800/60 rounded-2xl p-7 hover:bg-gray-800/80 transition-all duration-300">
+                  <div className="card-border bg-stone-800/60 rounded-2xl p-7 hover:bg-stone-800/80 hover:shadow-xl hover:shadow-black/25 transition-all duration-300">
 
                     {/* Header row */}
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
@@ -119,14 +120,14 @@ export default function Experience() {
                             </span>
                           )}
                         </div>
-                        <div className="flex items-center gap-2 text-sm text-gray-400">
-                          <FiBriefcase size={12} className="text-teal-400" />
+                        <div className="flex items-center gap-2 text-sm text-stone-400">
+                          <FiBriefcase size={12} className="text-accent-400" />
                           <span className="font-medium">{job.company}</span>
-                          <span className="text-gray-600">·</span>
-                          <span className="text-gray-500">{job.type}</span>
+                          <span className="text-stone-600">·</span>
+                          <span className="text-stone-500">{job.type}</span>
                         </div>
                       </div>
-                      <div className="inline-flex items-center gap-1.5 text-xs text-gray-500 bg-gray-700/50 border border-white/8 px-3 py-1.5 rounded-full shrink-0 self-start font-medium">
+                      <div className="inline-flex items-center gap-1.5 text-xs text-stone-500 bg-stone-700/50 border border-white/8 px-3 py-1.5 rounded-full shrink-0 self-start font-medium">
                         <FiCalendar size={10} />
                         {job.period}
                       </div>
@@ -137,7 +138,7 @@ export default function Experience() {
                       {job.tools.map(t => (
                         <span
                           key={t}
-                          className="text-xs px-2.5 py-0.5 rounded-md bg-teal-500/10 text-teal-400 border border-teal-500/20 font-semibold"
+                          className="text-xs px-2.5 py-0.5 rounded-md bg-accent-500/10 text-accent-400 border border-accent-500/20 font-semibold"
                         >
                           {t}
                         </span>
@@ -147,8 +148,8 @@ export default function Experience() {
                     {/* Bullet points */}
                     <ul className="space-y-3">
                       {job.points.map((pt, j) => (
-                        <li key={j} className="flex items-start gap-3 text-sm text-gray-300 leading-relaxed">
-                          <FiArrowRight size={12} className="text-teal-500/60 mt-[4px] shrink-0" />
+                        <li key={j} className="flex items-start gap-3 text-sm text-stone-300 leading-relaxed">
+                          <FiArrowRight size={12} className="text-accent-500/60 mt-[4px] shrink-0" />
                           {pt}
                         </li>
                       ))}
